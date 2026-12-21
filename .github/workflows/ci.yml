@@ -31,5 +31,6 @@ jobs:
       # read as a pass here, so a skip fails the job.
       - name: Browser suite
         run: |
+          set -o pipefail
           node tests/browser/run.js | tee browser.log
           ! grep -q '^SKIP' browser.log
